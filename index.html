@@ -156,6 +156,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 #pop{position:fixed;z-index:50;width:290px;padding:14px;border-radius:18px;background:rgba(25,22,46,.94);border:1px solid var(--line2);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 30px 70px -20px #000;display:none;flex-direction:column;gap:12px;transform-origin:left top}
 #pop.on{display:flex;animation:popIn .35s var(--ease)}
 @keyframes popIn{from{opacity:0;transform:scale(.94) translateY(6px)}}
+#pop .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 -4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+#pop .ph small{font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:500;color:var(--faint)}
+#pop .ph.new{color:var(--accent)}
+#pop .ph::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:-2px}
+#pop .ph span{flex:1}
+#pop.isnew{border-color:rgba(255,157,122,.55);box-shadow:0 30px 70px -20px #000,0 0 0 3px rgba(255,157,122,.12)}
 #pop .pt{width:100%;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--ink);font:400 22px/1.2 Fraunces,serif;padding:2px 0 8px}
 #pop .pt:focus{outline:0;border-color:var(--accent)}
 .prow{display:flex;gap:10px}
@@ -239,7 +245,7 @@ body.carrying,body.carrying *{cursor:grabbing!important}
 .da button:hover{background:rgba(255,255,255,.15)}
 .da .f{background:rgba(255,157,122,.2);color:#ffc6b0}
 .da .k{background:linear-gradient(135deg,#ffb394,#ff8f6b);color:#1a1226}
-@media (pointer:coarse){.h{height:16px}.h.t{top:-7px}.h.b{bottom:-7px}.h::after{opacity:.55}}
+@media (pointer:coarse){.ev:not(.sel) .h{pointer-events:none}.h{height:16px}.h.t{top:-7px}.h.b{bottom:-7px}.h::after{opacity:.55}}
 @media (max-width:760px){.tools{flex:1 1 100%;justify-content:space-between}.zc{flex:1 1 100%}.zc input[type=range]{flex:1;width:auto;min-width:0}.cell .add,.tools .sep{display:none}h1{font-size:30px}.app{padding:14px 12px 10px}.mhead,.wrow{grid-template-columns:30px repeat(7,minmax(0,1fr))}.chip{font-size:0;padding:0;height:6px;width:6px;border-radius:50%;background:var(--c)}.chips2{flex-direction:row;flex-wrap:wrap}.tv-head,.tv-body{grid-template-columns:52px repeat(var(--n),minmax(0,1fr))}.guide{left:52px}.dh b{font-size:22px}.dh em{display:none}.hint{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
@@ -534,9 +540,10 @@ let touchLock=false;
 document.addEventListener('touchmove',e=>{if(touchLock&&e.cancelable)e.preventDefault()},{passive:false});
 ['pointerup','pointercancel','touchend','touchcancel'].forEach(t=>addEventListener(t,()=>{touchLock=false},true));
 function touchHold(e,ev,col){
+  if(!ev&&col){const pad=8;ev=[...col.querySelectorAll('.ev')].find(n=>{const r=n.getBoundingClientRect();return e.clientX>=r.left-pad&&e.clientX<=r.right+pad&&e.clientY>=r.top-pad&&e.clientY<=r.bottom+pad})||null}
   const x0=e.clientX,y0=e.clientY;let last={clientX:x0,clientY:y0};
   const off=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',off)};
-  const t=setTimeout(()=>{off();touchLock=true;navigator.vibrate&&navigator.vibrate(14);ev?dragEvent(last,ev,'move'):dragCreate(last,col)},360);
+  const t=setTimeout(()=>{off();touchLock=true;navigator.vibrate&&navigator.vibrate(14);ev?dragEvent(last,ev,'move',true):dragCreate(last,col)},360);
   const mv=m=>{last={clientX:m.clientX,clientY:m.clientY};if(Math.hypot(m.clientX-x0,m.clientY-y0)>9){clearTimeout(t);off()}};
   const up=()=>{clearTimeout(t);off();ev?openPop(ev.dataset.id,false):closePop()};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',()=>{clearTimeout(t);off()});
@@ -549,14 +556,14 @@ function onDown(e){
   if(ev){e.preventDefault();dragEvent(e,ev,e.target.dataset.h||'move')}
   else if(e.target.closest('.col')){e.preventDefault();dragCreate(e,e.target.closest('.col'))}
 }
-function dragEvent(e0,el,mode){
+function dragEvent(e0,el,mode,held){
   const rec=S.events.find(x=>x.id===el.dataset.id);if(!rec)return;
   const orig={...rec},y0=e0.clientY,x0=e0.clientX,sc0=T.scroll.scrollTop,minD=Math.min(S.snap,15);
   let moved=false,lifted=false,holdT=0,last={x:x0,y:y0};drag=true;hideGuide();
   if(mode==='move'&&S.mode==='week')holdT=setTimeout(()=>{
     if(moved)return;lifted=true;moved=true;el.classList.add('dragging','lifted');closePop();
     hudMsg(`Holding <b>${esc(rec.title||'Untitled')}</b> · drop on a day · stays at <b>${fmt(orig.start)}</b>`,true);upd();
-  },300);
+  },held?0:300);
   const upd=()=>{
     const dy=((last.y-y0)+(T.scroll.scrollTop-sc0))/(S.pph/60);
     if(!moved){if(Math.hypot(last.x-x0,last.y-y0)<4&&Math.abs(T.scroll.scrollTop-sc0)<2)return;moved=true;clearTimeout(holdT);el.classList.add('dragging');closePop()}
@@ -797,10 +804,11 @@ function openPop(id,fresh){
   const rec=S.events.find(x=>x.id===id),el=T&&T.el.querySelector(`.ev[data-id="${id}"]`);if(!rec||!el)return;
   T.el.querySelectorAll('.ev.sel').forEach(n=>n.classList.remove('sel'));
   selId=id;el.classList.add('sel');
-  pop.innerHTML=`<input class="pt" placeholder="Event title" aria-label="Title" value="${esc(rec.title)}" maxlength="80">
+  pop.classList.toggle('isnew',!!fresh);
+  pop.innerHTML=`<div class="ph ${fresh?'new':''}"><span>${fresh?'New event':'Editing event'}</span><small>${esc(dayName(rec.date))}</small></div><input class="pt" placeholder="Event title" aria-label="Title" value="${esc(rec.title)}" maxlength="80">
   <div class="prow"><label>Start<input class="ps" type="time" step="60" value="${hm(rec.start)}"></label><label>End<input class="pe" type="time" step="60" value="${hm(Math.min(rec.end,1439))}"></label></div>
   <div class="sw" role="group" aria-label="Colour">${COLORS.map(c=>`<button style="--c:${c}" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===rec.color}"></button>`).join('')}</div>
-  <div class="pa"><button class="del">Delete</button><button class="done">Done</button></div>`;
+  <div class="pa"><button class="del">${fresh?'Discard':'Delete'}</button><button class="done">${fresh?'Add event':'Done'}</button></div>`;
   const r=el.getBoundingClientRect(),w=290;
   let left=r.right+12;if(left+w>innerWidth-12)left=r.left-w-12;if(left<12)left=clamp(r.left+20,12,innerWidth-w-12);
   pop.style.left=left+'px';pop.style.top=clamp(r.top,12,innerHeight-250)+'px';
