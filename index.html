@@ -52,22 +52,22 @@ h1 span{color:var(--mute)}
 .seg button[aria-pressed=true]{color:#1a1226}
 .seg .thumb{position:absolute;left:3px;top:3px;width:74px;height:34px;border-radius:999px;background:linear-gradient(135deg,#ffb394,#ff8f6b);box-shadow:0 6px 20px -6px rgba(255,143,107,.7);transform:translateX(calc(var(--i)*100%));transition:transform .55s var(--ease)}
 
-.tools{padding:4px 12px;gap:10px;font-size:12px;color:var(--mute);transition:opacity .4s,transform .5s var(--ease);flex-wrap:wrap}
+.tools{border-radius:16px;padding:8px 12px;gap:8px 12px;font-size:12px;color:var(--mute);transition:opacity .4s,transform .5s var(--ease);flex-wrap:wrap}
 .tools.off{opacity:0;pointer-events:none;transform:translateY(-6px)}
 .tools .tl{letter-spacing:.12em;text-transform:uppercase;font-size:10.5px;font-weight:600}
 .chips{display:flex;gap:2px}
-.chips button{height:26px;padding:0 10px;border-radius:999px;color:var(--mute);font-weight:500;transition:background .2s,color .2s}
+.chips button{height:28px;padding:0 10px;border-radius:9px;color:var(--mute);font-weight:500;transition:background .2s,color .2s}
 .chips button:hover{background:var(--glass2);color:var(--ink)}
 .chips button[aria-pressed=true]{background:rgba(255,157,122,.18);color:#ffc6b0}
-.num{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:2px}
-.num button,.zc button{width:26px;height:26px;border-radius:50%;color:var(--ink);font-size:16px;line-height:1;transition:background .2s}
+.num{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.25);border-radius:10px;padding:2px;white-space:nowrap}
+.num button,.zc button{width:28px;height:28px;border-radius:9px;color:var(--ink);font-size:16px;line-height:1;transition:background .2s}
 .num button:hover,.zc button:hover{background:var(--glass2)}
 .num input{width:42px;background:none;border:0;color:var(--ink);font:600 13px Inter,sans-serif;text-align:center;-moz-appearance:textfield;padding:2px 0}
 .num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.num span{margin-right:6px}
+.num span{margin-right:6px}.tools>*{flex:none}
 .sep{width:1px;height:18px;background:var(--line2)}
 .zc{display:flex;align-items:center;gap:6px}
-.zc output{min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+.zc output{min-width:58px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 input[type=range]{-webkit-appearance:none;appearance:none;width:110px;height:4px;border-radius:4px;background:var(--line2);outline-offset:6px}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,157,122,.2)}
 input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--accent)}
@@ -109,7 +109,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .dh b{font:300 30px/1.1 Fraunces,serif}
 .dh.today b{color:var(--accent);font-style:italic}
 .dh em{font-style:normal;font-size:11px;color:var(--faint)}
-.tv-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;position:relative}
+.tv-scroll{touch-action:pan-y;-webkit-touch-callout:none;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;position:relative}
 .tv-scroll::-webkit-scrollbar{display:none}
 .tv-body{position:relative;height:calc(var(--ppm)*1440)}
 .ruler{position:relative;cursor:zoom-in}
@@ -125,7 +125,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .now{position:absolute;left:0;right:0;top:calc(var(--s)*var(--ppm));height:0;border-top:2px solid #ff6b8a;z-index:2;pointer-events:none}
 .now::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#ff6b8a;box-shadow:0 0 12px #ff6b8a}
 
-.ev{--l:0;--n:1;position:absolute;top:calc(var(--s)*var(--ppm));height:calc(var(--d)*var(--ppm) - 2px);left:calc(var(--l)/var(--n)*100% + 3px);width:calc(100%/var(--n) - 6px);border-radius:12px;container-type:size;cursor:grab;touch-action:none;z-index:1;
+.ev{--l:0;--n:1;position:absolute;top:calc(var(--s)*var(--ppm));height:calc(var(--d)*var(--ppm) - 2px);left:calc(var(--l)/var(--n)*100% + 3px);width:calc(100%/var(--n) - 6px);border-radius:12px;container-type:size;cursor:grab;-webkit-touch-callout:none;z-index:1;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 34%,#1a1730),color-mix(in srgb,var(--c) 21%,#15122a));
   border:1px solid color-mix(in srgb,var(--c) 55%,transparent);
   box-shadow:0 8px 22px -10px color-mix(in srgb,var(--c) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.14);
@@ -142,7 +142,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .ev-in span{font-size:11px;color:color-mix(in srgb,var(--c) 45%,#cfc9ee);white-space:nowrap;font-variant-numeric:tabular-nums}
 @container (max-height:46px){.ev-in{flex-direction:row;align-items:baseline;gap:8px;padding-top:3px;padding-bottom:0}}
 @container (max-height:20px){.ev-in{padding:1px 8px}.ev-in b{font-size:11px;line-height:1.3}.ev-in span{display:none}}
-.h{position:absolute;left:0;right:0;height:10px;z-index:2;cursor:ns-resize}
+.h{position:absolute;left:0;right:0;height:10px;z-index:2;cursor:ns-resize;touch-action:none}
 .h.t{top:-4px}.h.b{bottom:-4px}
 .h::after{content:"";position:absolute;left:50%;top:4px;width:26px;height:3px;margin-left:-13px;border-radius:3px;background:rgba(255,255,255,.7);opacity:0;transition:opacity .2s}
 .ev:hover .h::after{opacity:.55}.h:hover::after{opacity:1!important}
@@ -239,7 +239,8 @@ body.carrying,body.carrying *{cursor:grabbing!important}
 .da button:hover{background:rgba(255,255,255,.15)}
 .da .f{background:rgba(255,157,122,.2);color:#ffc6b0}
 .da .k{background:linear-gradient(135deg,#ffb394,#ff8f6b);color:#1a1226}
-@media (max-width:760px){h1{font-size:30px}.app{padding:14px 12px 10px}.mhead,.wrow{grid-template-columns:30px repeat(7,minmax(0,1fr))}.chip{font-size:0;padding:0;height:6px;width:6px;border-radius:50%;background:var(--c)}.chips2{flex-direction:row;flex-wrap:wrap}.tv-head,.tv-body{grid-template-columns:52px repeat(var(--n),minmax(0,1fr))}.guide{left:52px}.dh b{font-size:22px}.dh em{display:none}.hint{display:none}}
+@media (pointer:coarse){.h{height:16px}.h.t{top:-7px}.h.b{bottom:-7px}.h::after{opacity:.55}}
+@media (max-width:760px){.tools{flex:1 1 100%;justify-content:space-between}.zc{flex:1 1 100%}.zc input[type=range]{flex:1;width:auto;min-width:0}.cell .add,.tools .sep{display:none}h1{font-size:30px}.app{padding:14px 12px 10px}.mhead,.wrow{grid-template-columns:30px repeat(7,minmax(0,1fr))}.chip{font-size:0;padding:0;height:6px;width:6px;border-radius:50%;background:var(--c)}.chips2{flex-direction:row;flex-wrap:wrap}.tv-head,.tv-body{grid-template-columns:52px repeat(var(--n),minmax(0,1fr))}.guide{left:52px}.dh b{font-size:22px}.dh em{display:none}.hint{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -454,6 +455,11 @@ function initTime(el){
   });
   T.body.addEventListener('pointerleave',hideGuide);
   T.body.addEventListener('pointerdown',onDown);
+  T.body.addEventListener('contextmenu',e=>e.preventDefault());
+  let pz=null;const pd=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  T.scroll.addEventListener('touchstart',e=>{pz=e.touches.length===2?{d:pd(e.touches),z:S.tgt}:null},{passive:true});
+  T.scroll.addEventListener('touchmove',e=>{if(pz&&e.touches.length===2){if(e.cancelable)e.preventDefault();setTarget(pz.z*pd(e.touches)/pz.d,(e.touches[0].clientY+e.touches[1].clientY)/2)}},{passive:false});
+  T.scroll.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
   // now line
   nowLine();
 }
@@ -524,10 +530,22 @@ function autoScroller(getLast,onTick){
   raf=requestAnimationFrame(loop);
   return()=>{on=false;cancelAnimationFrame(raf)};
 }
+let touchLock=false;
+document.addEventListener('touchmove',e=>{if(touchLock&&e.cancelable)e.preventDefault()},{passive:false});
+['pointerup','pointercancel','touchend','touchcancel'].forEach(t=>addEventListener(t,()=>{touchLock=false},true));
+function touchHold(e,ev,col){
+  const x0=e.clientX,y0=e.clientY;let last={clientX:x0,clientY:y0};
+  const off=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',off)};
+  const t=setTimeout(()=>{off();touchLock=true;navigator.vibrate&&navigator.vibrate(14);ev?dragEvent(last,ev,'move'):dragCreate(last,col)},360);
+  const mv=m=>{last={clientX:m.clientX,clientY:m.clientY};if(Math.hypot(m.clientX-x0,m.clientY-y0)>9){clearTimeout(t);off()}};
+  const up=()=>{clearTimeout(t);off();ev?openPop(ev.dataset.id,false):closePop()};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',()=>{clearTimeout(t);off()});
+}
 function onDown(e){
   if(e.button!==0||drag)return;
   if(e.target.closest('.ruler'))return;
   const ev=e.target.closest('.ev');
+  if(e.pointerType==='touch'&&!(ev&&e.target.dataset.h)){const col=e.target.closest('.col');if(ev||col)touchHold(e,ev,col);return}
   if(ev){e.preventDefault();dragEvent(e,ev,e.target.dataset.h||'move')}
   else if(e.target.closest('.col')){e.preventDefault();dragCreate(e,e.target.closest('.col'))}
 }
@@ -641,7 +659,7 @@ function holdChip(e0,chip){
   const x0=e0.clientX,y0=e0.clientY;let last={x:x0,y:y0},lifted=false,carry=null,over=null,ox=0,oy=0;
   const place=()=>{carry.style.left=(last.x-ox)+'px';carry.style.top=(last.y-oy)+'px'};
   const tm=setTimeout(()=>{
-    lifted=true;chip.classList.add('lifted');closePop();
+    lifted=true;touchLock=true;chip.classList.add('lifted');closePop();
     const r=chip.getBoundingClientRect();ox=Math.min(x0-r.left,60);oy=y0-r.top;
     carry=document.createElement('div');carry.className='carry';carry.style.setProperty('--c',rec.color);
     carry.innerHTML=`<i></i><b>${esc(rec.title||'Untitled')}</b><span>${fmt(rec.start)}</span>`;
