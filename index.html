@@ -266,7 +266,7 @@ body.carrying,body.carrying *{cursor:grabbing!important}
 .da .f{background:rgba(255,157,122,.2);color:#ffc6b0}
 .da .k{background:linear-gradient(135deg,#ffb394,#ff8f6b);color:#1a1226}
 @media (pointer:coarse){.ev:not(.sel) .h{pointer-events:none}.h{height:16px}.h.t{top:-7px}.h.b{bottom:-7px}.h::after{opacity:.55}}
-@media (max-width:760px){.sybtn span{display:none}.sybtn{padding:0 14px}.tools{flex:1 1 100%;justify-content:space-between}.zc{flex:1 1 100%}.zc input[type=range]{flex:1;width:auto;min-width:0}.cell .add,.tools .sep{display:none}h1{font-size:30px}.app{padding:14px 12px 10px}.mhead,.wrow{grid-template-columns:30px repeat(7,minmax(0,1fr))}.chip{font-size:0;padding:0;height:6px;width:6px;border-radius:50%;background:var(--c)}.chips2{flex-direction:row;flex-wrap:wrap}.tv-head,.tv-body{grid-template-columns:52px repeat(var(--n),minmax(0,1fr))}.guide{left:52px}.dh b{font-size:22px}.dh em{display:none}.hint{display:none}}
+@media (max-width:760px){.sybtn span{display:none}.sybtn{padding:0 14px}.tools{flex:1 1 100%;justify-content:space-between}.zc{flex:1 1 100%}.zc input[type=range]{flex:1;width:auto;min-width:0}.cell .add,.tools .sep{display:none}h1{font-size:30px}.app{padding:14px 12px 10px}.mhead,.wrow{grid-template-columns:30px repeat(7,minmax(0,1fr))}.cell{padding:5px 3px;gap:3px;align-items:center}.cell .dn{width:24px;height:24px;font-size:16px;margin:0}.chip{font-size:0;padding:0;height:7px;width:7px;border-radius:50%;background:var(--c);box-shadow:0 0 5px -1px var(--c)}.chip i{display:none}.chips2{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:3px;align-content:flex-start;overflow:visible;width:100%}.more{font-size:9px;padding:0;line-height:7px;color:var(--mute)}.tv-head,.tv-body{grid-template-columns:52px repeat(var(--n),minmax(0,1fr))}.guide{left:52px}.dh b{font-size:22px}.dh em{display:none}.hint{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -659,8 +659,9 @@ function dragCreate(e0,col){
 /* ---------- month chips, conflicts, hold-to-carry ---------- */
 function chipsHTML(k){
   const evs=S.events.filter(e=>e.date===k).sort((a,b)=>a.start-b.start);
-  return evs.slice(0,3).map(e=>`<span class="chip" data-id="${e.id}" style="--c:${e.color}"><i></i>${esc(e.title||'Untitled')}</span>`).join('')
-    +(evs.length>3?`<span class="more">+${evs.length-3} more</span>`:'');
+  const dots=matchMedia('(max-width:760px)').matches,n=dots?5:3;
+  return evs.slice(0,n).map(e=>`<span class="chip" data-id="${e.id}" style="--c:${e.color}"><i></i>${esc(e.title||'Untitled')}</span>`).join('')
+    +(evs.length>n?`<span class="more">${dots?'+'+(evs.length-n):'+'+(evs.length-n)+' more'}</span>`:'');
 }
 function refreshCell(k,newId){
   const c=cur&&cur.querySelector(`.cell[data-date="${k}"]`);if(!c)return;
@@ -1100,6 +1101,7 @@ const Sync=(()=>{
 })();
 $('sybtn').onclick=()=>Sync.open();
 
+matchMedia('(max-width:760px)').addEventListener('change',()=>{if(cur)cur.querySelectorAll('.cell[data-date]').forEach(c=>refreshCell(c.dataset.date))});
 /* ---------- drag-to-enlarge ---------- */
 {
   const hdr=document.querySelector('.top'),grip=$('grip'),hint=$('hint'),gl=$('gripl'),G=14;
