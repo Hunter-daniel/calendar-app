@@ -212,6 +212,19 @@ body.carrying,body.carrying *{cursor:grabbing!important}
 .dcard .pt{width:100%;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--ink);font:400 22px/1.2 Fraunces,serif;padding:2px 0 8px}
 .dcard .pt:focus{outline:0;border-color:var(--accent)}
 .err{color:#ff9aa8;font-size:12px;min-height:16px;margin:-6px 0 -6px}
+.sybtn{height:42px;padding:0 14px;gap:8px;font-weight:500;color:var(--ink);transition:background .25s,transform .3s var(--ease)}
+.sybtn:hover{background:var(--glass2);transform:translateY(-1px)}
+.sybtn .dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.sybtn[data-s=ok] .dot,.sybtn[data-s=idle] .dot{background:#5fd6a3}
+.sybtn[data-s=sync] .dot{background:var(--accent);animation:pulse 1s ease-in-out infinite}
+.sybtn[data-s=err] .dot{background:#ff6b8a}
+@keyframes pulse{50%{opacity:.3}}
+#sy .sub{margin:0 0 12px;color:var(--mute);line-height:1.5}#sy .sub.small{font-size:12px}#sy .bad{color:#ff9aa8}
+#sy a{color:var(--accent)}
+.steps{margin:0 0 14px;padding-left:20px;color:var(--mute);line-height:1.55}.steps li{margin-bottom:6px}.steps b{color:var(--ink)}
+.tk{width:100%;margin-bottom:10px;background:rgba(0,0,0,.3);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:10px 12px;font:500 14px Inter,sans-serif}
+.da.col{flex-direction:column}.da.col button{width:100%}
+.da button:disabled{opacity:.5}
 .schbtn{height:42px;padding:0 16px;gap:8px;font-weight:500;color:var(--ink);transition:background .25s,transform .3s var(--ease)}
 .schbtn:hover{background:var(--glass2);transform:translateY(-1px)}
 .imp{position:absolute;inset:0;pointer-events:none;z-index:0}
@@ -239,8 +252,8 @@ body.carrying,body.carrying *{cursor:grabbing!important}
 .bd{width:28px;height:28px;border-radius:50%;color:#ff9aa8;font-size:18px;line-height:1}
 .bd:hover{background:rgba(255,107,138,.14)}
 .da .a{margin-right:auto}
-#dlg,#nw,#sc{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(8,7,16,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#dlg.on,#nw.on,#sc.on{display:grid;animation:fade .25s}
+#dlg,#nw,#sc,#sy{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(8,7,16,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#dlg.on,#nw.on,#sc.on,#sy.on{display:grid;animation:fade .25s}
 @keyframes fade{from{opacity:0}}
 .dcard{width:min(400px,calc(100vw - 32px));padding:22px;border-radius:22px;background:rgba(26,23,48,.96);border:1px solid var(--line2);box-shadow:0 40px 90px -20px #000;animation:popIn .4s var(--ease)}
 .dcard h2{margin:0 0 8px;font:400 26px/1.15 Fraunces,serif}
@@ -253,7 +266,7 @@ body.carrying,body.carrying *{cursor:grabbing!important}
 .da .f{background:rgba(255,157,122,.2);color:#ffc6b0}
 .da .k{background:linear-gradient(135deg,#ffb394,#ff8f6b);color:#1a1226}
 @media (pointer:coarse){.ev:not(.sel) .h{pointer-events:none}.h{height:16px}.h.t{top:-7px}.h.b{bottom:-7px}.h::after{opacity:.55}}
-@media (max-width:760px){.tools{flex:1 1 100%;justify-content:space-between}.zc{flex:1 1 100%}.zc input[type=range]{flex:1;width:auto;min-width:0}.cell .add,.tools .sep{display:none}h1{font-size:30px}.app{padding:14px 12px 10px}.mhead,.wrow{grid-template-columns:30px repeat(7,minmax(0,1fr))}.chip{font-size:0;padding:0;height:6px;width:6px;border-radius:50%;background:var(--c)}.chips2{flex-direction:row;flex-wrap:wrap}.tv-head,.tv-body{grid-template-columns:52px repeat(var(--n),minmax(0,1fr))}.guide{left:52px}.dh b{font-size:22px}.dh em{display:none}.hint{display:none}}
+@media (max-width:760px){.sybtn span{display:none}.sybtn{padding:0 14px}.tools{flex:1 1 100%;justify-content:space-between}.zc{flex:1 1 100%}.zc input[type=range]{flex:1;width:auto;min-width:0}.cell .add,.tools .sep{display:none}h1{font-size:30px}.app{padding:14px 12px 10px}.mhead,.wrow{grid-template-columns:30px repeat(7,minmax(0,1fr))}.chip{font-size:0;padding:0;height:6px;width:6px;border-radius:50%;background:var(--c)}.chips2{flex-direction:row;flex-wrap:wrap}.tv-head,.tv-body{grid-template-columns:52px repeat(var(--n),minmax(0,1fr))}.guide{left:52px}.dh b{font-size:22px}.dh em{display:none}.hint{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -273,6 +286,7 @@ body.carrying,body.carrying *{cursor:grabbing!important}
     </div>
     <button class="pill newbtn" id="newbtn" aria-label="New event (N)"><b>+</b>New event</button>
     <button class="pill schbtn" id="schbtn" aria-label="Daily schedule"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.6" stroke-linecap="round"/></svg>Schedule</button>
+    <button class="pill sybtn" id="sybtn" data-s="off" aria-label="Sync devices"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18z"/></svg><span>Sync</span><i class="dot"></i></button>
     <div class="pill tools off" id="tools">
       <span class="tl">Snap</span>
       <div class="chips" id="chips">
@@ -292,6 +306,7 @@ body.carrying,body.carrying *{cursor:grabbing!important}
 <div id="pop" role="dialog" aria-label="Edit event"></div>
 <div id="nw"><div class="dcard" role="dialog" aria-modal="true" aria-labelledby="nt"></div></div>
 <div id="sc"><div class="dcard" role="dialog" aria-modal="true" aria-labelledby="st"></div></div>
+<div id="sy"><div class="dcard" role="dialog" aria-modal="true" aria-labelledby="syt"></div></div>
 <div id="dlg"><div class="dcard" role="alertdialog" aria-modal="true" aria-labelledby="dt"></div></div>
 
 <script>
@@ -323,21 +338,32 @@ const wkNum=d=>{const j=new Date(d.getFullYear(),0,1);return Math.ceil((((d-j)/8
 
 /* ---------- state ---------- */
 const S={mode:'month',date:sod(new Date()),pph:72,tgt:72,auto:true,snap:15,events:[],sched:defSched()};
+let tomb={},lastJ={},lastS='';
 let T=null, cur=null, selId=null, zRaf=0, zAnchor=null, hudTimer=0, lastDir=1, suppress=0;
 (function load(){
   let d=null;
   try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-  if(d&&Array.isArray(d.events)){S.events=d.events;S.pph=S.tgt=clamp(+d.pph||72,10,MAXP);S.auto=d.auto!==false;S.snap=clamp(+d.snap||15,1,720);if(d.sched&&Array.isArray(d.sched.blocks))S.sched=d.sched}
+  if(d&&Array.isArray(d.events)){S.events=d.events;S.pph=S.tgt=clamp(+d.pph||72,10,MAXP);S.auto=d.auto!==false;S.snap=clamp(+d.snap||15,1,720);if(d.sched&&Array.isArray(d.sched.blocks))S.sched=d.sched;if(d.tomb&&typeof d.tomb==='object')tomb=d.tomb;S.su=+d.su||0}
   else seed();
+  baseline();
 })();
-function save(){try{localStorage.setItem(KEY,JSON.stringify({events:S.events,pph:S.tgt,auto:S.auto,snap:S.snap,sched:S.sched}))}catch(e){}}
+function jx(e){const{u,sd,...r}=e;return JSON.stringify(r)}
+function baseline(){lastJ={};S.events.forEach(e=>lastJ[e.id]=jx(e));lastS=JSON.stringify(S.sched)}
+function stamp(){
+  const now=Date.now(),ids=new Set();
+  S.events.forEach(e=>{ids.add(e.id);const j=jx(e);if(lastJ[e.id]!==j){e.u=now;delete e.sd;lastJ[e.id]=j}});
+  Object.keys(lastJ).forEach(id=>{if(!ids.has(id)){tomb[id]=now;delete lastJ[id]}});
+  const sj=JSON.stringify(S.sched);if(sj!==lastS){S.su=now;lastS=sj}
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({events:S.events,pph:S.tgt,auto:S.auto,snap:S.snap,sched:S.sched,tomb,su:S.su||0}))}catch(e){}}
+function save(){stamp();persist();if(typeof Sync!=='undefined')Sync.dirty()}
 function defSched(){const all=[0,1,2,3,4,5,6];return {on:true,blocks:[
   {id:uid(),label:'Sleep',start:1380,end:420,days:all},
   {id:uid(),label:'Morning routine',start:420,end:510,days:all},
   {id:uid(),label:'Work',start:540,end:1020,days:[1,2,3,4,5]},
   {id:uid(),label:'Wind down',start:1290,end:1380,days:all}]}}
 function seed(){
-  const t=sod(new Date()),E=(o,title,s,e,c)=>S.events.push({id:uid(),title,date:iso(addDays(t,o)),start:s,end:e,color:COLORS[c]});
+  const t=sod(new Date()),E=(o,title,s,e,c)=>S.events.push({id:uid(),title,date:iso(addDays(t,o)),start:s,end:e,color:COLORS[c],sd:1});
   E(0,'Morning pages',450,495,1);E(0,'Deep work',540,690,0);E(0,'Lunch walk',750,795,2);E(0,'Design review',840,900,3);E(0,'Dinner with Sam',1140,1230,4);
   E(-2,'Yoga',1080,1140,2);E(-1,'Team sync',600,645,3);E(-1,'Write',780,900,1);
   E(1,'Dentist',510,570,4);E(1,'Focus block',780,900,0);E(2,'Plan the trip',600,690,5);E(2,'Call Mom',1020,1050,4);
@@ -950,6 +976,7 @@ addEventListener('keydown',e=>{
   if(dlgCancel){if(e.key==='Escape')dlgCancel();return}
   if(nwClose){if(e.key==='Escape')nwClose();return}
   if(scClose){if(e.key==='Escape')scClose();return}
+  if(syClose){if(e.key==='Escape')syClose();return}
   if(e.key==='Escape'){if(pop.classList.contains('on'))closePop();else zoomOut();return}
   if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
   if((e.key==='Delete'||e.key==='Backspace')&&selId){e.preventDefault();removeEvent(selId)}
@@ -959,6 +986,120 @@ addEventListener('keydown',e=>{
   else if(e.key==='+'||e.key==='=')setTarget(S.tgt*1.3);
   else if(e.key==='-')setTarget(S.tgt/1.3);
 });
+/* ---------- cloud sync (private GitHub Gist) ---------- */
+const SKEY='zoomcal.sync',FN='calendar-app-data.json',API='https://api.github.com';
+let syClose=null;
+const Sync=(()=>{
+  let cfg={};try{cfg=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){}
+  let state=cfg.token?'idle':'off',busy=false,again=false,timer=0,err='';
+  const btn=$('sybtn'),store=()=>{try{localStorage.setItem(SKEY,JSON.stringify(cfg))}catch(e){}};
+  const paint=()=>{btn.dataset.s=state;btn.title=state==='off'?'Sync devices':state==='err'?('Sync problem: '+err):state==='sync'?'Syncing…':'Synced'};
+  const gh=async(path,opt={},token)=>{
+    const r=await fetch(API+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+(token||cfg.token),...(opt.body?{'Content-Type':'application/json'}:{})}});
+    if(r.status===401)throw new Error('GitHub rejected the token. Create a new one and reconnect.');
+    if(r.status===403||r.status===404)throw new Error('The token needs the Gist permission (error '+r.status+').');
+    if(!r.ok)throw new Error('GitHub error '+r.status);
+    return r.json();
+  };
+  const body=()=>({v:1,events:S.events.slice().sort((a,b)=>a.id<b.id?-1:1),tomb,sched:S.sched,su:S.su||0});
+  const payload=()=>JSON.stringify(body());
+  async function findGist(token){for(let p=1;p<=3;p++){const l=await gh('/gists?per_page=100&page='+p,{},token);for(const g of l)if(g.files&&g.files[FN])return g.id;if(l.length<100)break}return null}
+  async function readGist(id){const g=await gh('/gists/'+id+'?_='+Date.now());const f=g.files&&g.files[FN];if(!f)return null;let t=f.content;if(f.truncated)t=await(await fetch(f.raw_url,{cache:'no-store'})).text();try{return JSON.parse(t)}catch(e){return null}}
+  function merge(b){
+    const T2={...(b.tomb||{})};for(const k in tomb)T2[k]=Math.max(T2[k]||0,tomb[k]);
+    const m=new Map();
+    [...(b.events||[]),...S.events].forEach(e=>{const o=m.get(e.id);if(!o||(e.u||0)>=(o.u||0))m.set(e.id,e)});
+    const events=[...m.values()].filter(e=>!(e.id in T2&&T2[e.id]>=(e.u||0)));
+    const cut=Date.now()-90*864e5;for(const k in T2)if(T2[k]<cut)delete T2[k];
+    const remoteSched=(b.su||0)>(S.su||0)&&b.sched&&Array.isArray(b.sched.blocks);
+    return{events,tomb:T2,sched:remoteSched?b.sched:S.sched,su:Math.max(b.su||0,S.su||0)};
+  }
+  function apply(m){
+    const before=JSON.stringify([S.events,S.sched]);
+    S.events=m.events;S.sched=m.sched;S.su=m.su;tomb=m.tomb;baseline();persist();
+    const changed=before!==JSON.stringify([S.events,S.sched]);
+    if(changed){if(T){closePop();renderEvents();renderImprint()}else if(cur)cur.querySelectorAll('.cell[data-date]').forEach(c=>refreshCell(c.dataset.date))}
+    return changed;
+  }
+  const blocked=()=>drag||pop.classList.contains('on')||document.querySelector('#dlg.on,#nw.on,#sc.on');
+  async function run(){
+    if(!cfg.token)return;
+    if(!navigator.onLine){state='err';err='Offline. Will sync when you are back online.';paint();return}
+    if(busy){again=true;return}
+    if(blocked()){clearTimeout(timer);timer=setTimeout(run,2500);return}
+    busy=true;state='sync';paint();
+    try{
+      if(!cfg.gist){cfg.gist=await findGist();if(cfg.gist)store()}
+      const remote=cfg.gist?await readGist(cfg.gist):null;
+      if(!cfg.gist||!remote){
+        const g=await gh(cfg.gist?'/gists/'+cfg.gist:'/gists',{method:cfg.gist?'PATCH':'POST',body:JSON.stringify({description:'Calendar App data (sync)',public:false,files:{[FN]:{content:payload()}}})});
+        cfg.gist=g.id;store();
+      }else{
+        apply(merge(remote));
+        const out=payload();
+        if(out!==JSON.stringify({v:1,events:(remote.events||[]).slice().sort((a,b)=>a.id<b.id?-1:1),tomb:remote.tomb||{},sched:remote.sched,su:remote.su||0}))
+          await gh('/gists/'+cfg.gist,{method:'PATCH',body:JSON.stringify({files:{[FN]:{content:out}}})});
+      }
+      state='ok';err='';cfg.last=Date.now();store();
+    }catch(e){state='err';err=(e&&e.message)||'Sync failed';if(/Failed to fetch|NetworkError/i.test(err))err='Network problem. Will retry.'}
+    busy=false;paint();refreshUI();
+    if(again){again=false;run()}
+  }
+  let ui=null;const refreshUI=()=>{ui&&ui()};
+  const dirty=()=>{if(!cfg.token)return;clearTimeout(timer);timer=setTimeout(run,2500)};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
+  addEventListener('online',run);addEventListener('focus',()=>run());
+  setInterval(()=>{if(!document.hidden)run()},45000);
+  paint();if(cfg.token)setTimeout(run,600);
+  function open(){
+    const el=$('sy'),card=el.firstElementChild;let view=cfg.token?'on':'off',msg='',work=false,pending=null;
+    const close=()=>{syClose=null;ui=null;el.classList.remove('on')};
+    const tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+    const draw=()=>{
+      if(view==='off')card.innerHTML=`<h2 id="syt">Sync devices</h2><p class="sub">Keep the same calendar on every device. It is stored as a private Gist in your own GitHub account. Nothing else is shared.</p>
+      <ol class="steps"><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Calendar%20App" target="_blank" rel="noopener">Create a token on GitHub</a>. Only <b>gist</b> is ticked. Set Expiration to <b>No expiration</b>, then tap Generate and copy it.</li><li>Paste it here. Do the same on your other devices with the same token.</li></ol>
+      <input id="tk" class="tk" type="password" placeholder="Paste token" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub token">
+      <div class="err" role="alert">${esc(msg)}</div>
+      <div class="da"><button class="x">Cancel</button><button class="k" ${work?'disabled':''}>${work?'Connecting…':'Connect'}</button></div>`;
+      else if(view==='choice')card.innerHTML=`<h2 id="syt">Calendar found</h2><p class="sub">Your cloud calendar already has data, and this device has its own events. What should happen?</p>
+      <div class="da col"><button class="k use">Use the cloud calendar</button><button class="mrg">Merge with this device</button><button class="x">Cancel</button></div>`;
+      else card.innerHTML=`<h2 id="syt">Sync devices</h2><p class="sub">${state==='err'?'<b class="bad">Problem:</b> '+esc(err):state==='sync'?'Syncing…':'Connected. Changes sync automatically.'}${cfg.last&&state!=='err'?'<br>Last synced '+tm(cfg.last)+'.':''}</p>
+      <p class="sub small">Stored in a private Gist named ${FN}.${cfg.gist?' <a href="https://gist.github.com/'+esc(cfg.gist)+'" target="_blank" rel="noopener">Open</a>':''} Disconnecting keeps the cloud copy.</p>
+      <div class="da"><button class="dis">Disconnect</button><button class="syn">Sync now</button><button class="k">Done</button></div>`;
+    };
+    ui=draw;
+    async function connect(token){
+      work=true;msg='';draw();
+      try{
+        const id=await findGist(token);
+        cfg={token,gist:id||null};state='idle';
+        const realLocal=S.events.some(e=>!e.sd);
+        if(id&&realLocal){view='choice';work=false;store();draw();return}
+        if(id)dropLocal();
+        store();view='on';work=false;draw();run();
+      }catch(e){work=false;cfg={};msg=(e&&e.message)||'Could not connect';if(/Failed to fetch/i.test(msg))msg='Network problem. Check your connection.';draw()}
+    }
+    function dropLocal(){S.events=[];tomb={};S.su=0;baseline()}
+    card.onclick=e=>{
+      const t=e.target.closest('button');if(!t)return;
+      if(t.classList.contains('use')){dropLocal();view='on';draw();run()}
+      else if(t.classList.contains('mrg')){const n=Date.now();S.events=S.events.filter(x=>!x.sd);S.events.forEach(x=>{if(!x.u)x.u=n});S.su=Math.max(S.su||0,n);baseline();view='on';draw();run()}
+      else if(t.classList.contains('dis')){clearTimeout(timer);cfg={};store();state='off';paint();view='off';msg='';draw()}
+      else if(t.classList.contains("syn")){run()}
+      else if(t.classList.contains('x')){if(view==='choice'){cfg={};store();state='off';paint()}close()}
+      else if(t.classList.contains('k')){
+        if(view==='off'){const v=card.querySelector('#tk').value.trim();if(!v){msg='Paste your token first.';draw();return}connect(v)}
+        else close();
+      }
+    };
+    card.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='tk'){e.preventDefault();card.querySelector('.k').click()}};
+    el.onclick=e=>{if(e.target===el&&view!=='choice')close()};
+    syClose=close;draw();el.classList.add('on');const f=card.querySelector('#tk')||card.querySelector('.k');f&&f.focus();
+  }
+  return{dirty,run,open};
+})();
+$('sybtn').onclick=()=>Sync.open();
+
 /* ---------- drag-to-enlarge ---------- */
 {
   const hdr=document.querySelector('.top'),grip=$('grip'),hint=$('hint'),gl=$('gripl'),G=14;
